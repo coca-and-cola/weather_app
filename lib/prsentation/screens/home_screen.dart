@@ -26,12 +26,12 @@ class _HomeScreenState extends State<HomeScreen> {
               child: SizedBox(
                 width: double.infinity,
                 child: ElevatedButton(
-                  onPressed: () async {
+                  onPressed: () {
                     // get the city
-                    final String city = cityController.text;
+                    final String city = cityController.text.trim();
                     // make the request to get the weather
 
-                    await weatherProvider.fetchWeather(city);
+                    weatherProvider.fetchWeather(city);
                   },
                   child: weatherProvider.isLoading
                       ? const CircularProgressIndicator()
@@ -42,6 +42,7 @@ class _HomeScreenState extends State<HomeScreen> {
 
             if (weatherProvider.weatherModel != null)
               Text(weatherProvider.weatherModel!.desc),
+            Text(weatherProvider.weatherModel!.temperature.toString()),
           ],
         ),
       ),

@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:developer';
 
 import 'package:http/http.dart' as http;
 import 'package:weather_app/model/weather_model.dart';
@@ -21,9 +22,14 @@ class WeatherService {
     );
 
     if (response.statusCode == 200) {
+      log(response.statusCode.toString());
       final parsedJson = jsonDecode(response.body);
 
-      return WeatherModel.fromMap(parsedJson);
+      WeatherModel weather = WeatherModel.fromMap(parsedJson);
+
+      log(weather.toString());
+
+      return weather;
     } else {
       throw Exception("Something has gone wrong");
     }
